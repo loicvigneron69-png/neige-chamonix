@@ -44,7 +44,7 @@ nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
 <header><div><h1>Neige Chamonix</h1><p id="maj" role="status">Chargement…</p></div></header>
 <main>
 <section id="resume" role="tabpanel" aria-label="Résumé"><h2>Les 3 meilleurs spots</h2><div class="l" id="top"></div><h2>Météo de la vallée</h2><div class="l" id="meteo"></div></section>
-<section id="stations" role="tabpanel" aria-label="Stations" hidden><div class="f"><select id="acces" aria-label="Accès"><option value="">Tout le forfait</option><option>Illimité</option><option>Jours offerts</option></select><select id="tri" aria-label="Trier"><option value="haut_cm">Hauteur de neige</option><option value="neige_24h_cm">Neige sur 24 h</option><option value="ouv">Part ouverte</option></select></div><div class="l" id="liste"></div></section>
+<section id="stations" role="tabpanel" aria-label="Stations" hidden><div class="f"><select id="acces" aria-label="Accès"><option value="">Tout le forfait</option><option>Illimité</option><option>Jours offerts</option></select><select id="tri" aria-label="Afficher par"><option value="haut_cm">Hauteur de neige</option><option value="fraiche">Neige fraîche 24 h</option><option value="ouv">Part ouverte</option></select></div><div class="l" id="liste"></div></section>
 <section id="avalanche" role="tabpanel" aria-label="Avalanche" hidden><h2>Risque par massif</h2><div class="l" id="risque"></div><p class="av">Consulte le bulletin officiel avant toute sortie hors piste : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France</a>, <a href="https://www.slf.ch/fr/" target="_blank" rel="noopener">SLF (Suisse)</a>.</p></section>
 </main>
 <nav role="tablist"><button role="tab" data-t="resume" aria-selected="true">Résumé</button><button role="tab" data-t="stations" aria-selected="false">Stations</button><button role="tab" data-t="avalanche" aria-selected="false">Avalanche</button></nav>
@@ -56,11 +56,19 @@ function csv(t){const R=[[]];let c='',q=false;t=t.replace(/^\ufeff/,'').replace(
  else if(x==='"')q=true;else if(x===','){R.at(-1).push(c);c=''}else if(x==='\n'){R.at(-1).push(c);c='';R.push([])}else c+=x}
  R.at(-1).push(c);const k=R.shift();return R.map(r=>Object.fromEntries(k.map((n,i)=>[n,(r[i]||'').trim()])))}
 let S=[];const src=s=>s?' · '+h(s):'';
-function liste(){const a=$('acces').value,t=$('tri').value,L=S.filter(s=>!a||s.acces===a).map(s=>({...s,ouv:num(s.pistes_total)?num(s.pistes_ouvertes)/num(s.pistes_total):''}));
+const jour=x=>{const m=/^(\d\d)\/(\d\d)$/.exec(x||'');return m?((+m[2]+5)%12)*31+ +m[1]:-1};
+function fraiche(L){const F=L.filter(s=>num(s.neige_24h_cm)>0).sort((x,y)=>num(y.neige_24h_cm)-num(x.neige_24h_cm)),Z=L.filter(s=>num(s.neige_24h_cm)===0),N=L.filter(s=>num(s.neige_24h_cm)===null),M=F.length?num(F[0].neige_24h_cm):1;
+ let o=F.map(s=>`<div class="r"><div class="t"><b>${h(s.station)}</b><span class="big">+${fr(num(s.neige_24h_cm))} cm</span></div><div class="bar"><i style="width:${num(s.neige_24h_cm)/M*100}%"></i></div><p class="m">Relevé : ${h(s.releve)}${src(s.source)}</p></div>`).join('');
+ if(!F.length){const D=L.filter(s=>jour(s.derniere_chute)>=0).sort((x,y)=>jour(y.derniere_chute)-jour(x.derniere_chute)).slice(0,3);
+ o=`<div class="r"><b>Aucune neige fraîche signalée sur 24 h</b>${D.length?`<p>Chutes les plus récentes : ${D.map(s=>h(s.station)+' ('+h(s.derniere_chute)+')').join(', ')}</p>`:''}</div>`}
+ const g=(t,A)=>A.length?`<div class="r"><p class="m">${t} : ${A.map(s=>h(s.station)).join(', ')}</p></div>`:'';
+ return o+g('Pas de nouvelle neige',Z)+g('Information non publiée',N)}
+function liste(){const a=$('acces').value,t=$('tri').value;if(t==='fraiche'){$('liste').innerHTML=fraiche(S.filter(s=>!a||s.acces===a));return}
+ const L=S.filter(s=>!a||s.acces===a).map(s=>({...s,ouv:num(s.pistes_total)?num(s.pistes_ouvertes)/num(s.pistes_total):''}));
  L.sort((x,y)=>(num(y[t])??-1)-(num(x[t])??-1)||(num(y.haut_cm)??-1)-(num(x.haut_cm)??-1));
  const M=Math.max(1,...S.map(s=>num(s.haut_cm)||0));
  $('liste').innerHTML=L.map(s=>{const H=num(s.haut_cm),b=num(s.bas_cm),n=num(s.neige_24h_cm),d=[];
- if(b!==null)d.push('Bas '+fr(b)+' cm');d.push(n===null?'24 h : n.d.':'24 h : '+fr(n)+' cm');if(ok(s.derniere_chute))d.push('dernière chute '+h(s.derniere_chute));
+ if(b!==null)d.push('Bas '+fr(b)+' cm');if(n>0)d.push('<b>Neige fraîche 24 h : +'+fr(n)+' cm</b>');d.push('Dernière chute : '+h(s.derniere_chute||'n.d.'));
  const o=[];if(num(s.pistes_total))o.push(fr(s.pistes_ouvertes||'?')+'/'+fr(s.pistes_total)+' '+h(s.unite));if(ok(s.remontees))o.push('remontées '+h(s.remontees));
  return `<div class="r"><div class="t"><b>${h(s.station)}</b><span class="big">${H===null?'n.d.':fr(H)+' cm'}</span></div><div class="bar"><i style="width:${(H||0)/M*100}%"></i></div><p>${d.join(' · ')}</p><p>${o.length?'Ouvert : '+o.join(' · '):'Ouvertures : n.d.'}</p>${s.condition!=='Illimité'?`<p><b>${h(s.condition)}</b></p>`:''}${s.note?`<p>${h(s.note)}</p>`:''}<p class="m">Relevé : ${h(s.releve)}${src(s.source)}</p></div>`}).join('')}
 async function charge(){try{
