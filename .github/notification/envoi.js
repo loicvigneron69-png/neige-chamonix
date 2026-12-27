@@ -20,6 +20,10 @@ if(require.main===module)(async()=>{
  if(!process.env.TEST&&!soir(JSON.parse(lis('maj.json')).at))return console.log('Pas la mise à jour du soir : aucune notification.');
  if(!process.env.NOTIF_NEIGE)return console.log('Secret NOTIF_NEIGE absent : aucune notification.');
  let c;try{c=JSON.parse(Buffer.from(process.env.NOTIF_NEIGE.trim(),'base64').toString())}catch{throw Error('Le secret NOTIF_NEIGE est illisible : recopie le code en entier.')}
+ // Attend que l'application en ligne affiche ces relevés (6 minutes au plus).
+ const at=JSON.parse(lis('maj.json')).at,url='https://loicvigneron69-png.github.io/neige-chamonix/data/maj.json?';let pret=false;
+ for(let i=0;i<36&&!pret;i++){try{const x=await fetch(url+Date.now());pret=x.ok&&new Date((await x.json()).at)>=new Date(at)}catch{}if(!pret)await new Promise(f=>setTimeout(f,10000))}
+ console.log(pret?'Application à jour en ligne.':'Application pas encore à jour en ligne : envoi quand même.');
  const r=await require('web-push').sendNotification(c.abo,JSON.stringify(message()),{TTL:14400,urgency:'high',vapidDetails:{subject:'https://loicvigneron69-png.github.io/neige-chamonix/',publicKey:c.pub,privateKey:c.priv}});
  console.log('Notification envoyée, code',r.statusCode);
 })().catch(e=>{console.error('Échec :',e.statusCode||'',e.statusCode?String(e.body||'').slice(0,200):e.message);process.exit(1)});

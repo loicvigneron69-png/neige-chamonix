@@ -9,7 +9,7 @@ permissions:
 jobs:
   notifier:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: npm install --prefix "$RUNNER_TEMP/n" --ignore-scripts --no-audit --no-fund web-push@3.6.7
