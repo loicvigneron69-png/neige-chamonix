@@ -1,0 +1,20 @@
+station,acces,condition,bas_cm,haut_cm,neige_24h_cm,derniere_chute,pistes_ouvertes,pistes_total,unite,remontees,releve,note,source
+Grands Montets,Illimité,Illimité,,270,0,23/12,20,21,pistes,8/8,27/12,,montblancnaturalresort.com
+La Flégère,Illimité,Illimité,,185,0,21/12,22,24,pistes,7/7,27/12,,montblancnaturalresort.com
+Brévent,Illimité,Illimité,,150,0,21/12,19,21,pistes,11/12,27/12,,montblancnaturalresort.com
+Balme,Illimité,Illimité,,100,0,22/12,23,27,pistes,9/9,27/12,,montblancnaturalresort.com
+Aiguille du Midi,Illimité,Illimité,,320,0,24/12,,,,0/3,27/12,Aucune remontée ouverte au moment du relevé,montblancnaturalresort.com
+Les Houches,Illimité,Illimité,,55,0,21/12,27,44,pistes,12/14,27/12,Neige dure,montblancnaturalresort.com
+Megève,Illimité,Illimité,,,0,22/12,46,91,pistes,21/29,27/12,"Hauteur à vérifier : 3 cm selon une source, 300 cm selon une autre",montblancnaturalresort.com
+Saint-Gervais,Illimité,Illimité,0,75,,n.d.,,,,n.d.,non daté,,skiinfo.fr
+Combloux,Illimité,Illimité,30,126,,21/12,37,61,pistes,15/22,26/12,Ouvertures non datées,skipass.com / skiinfo.fr
+La Giettaz,Illimité,Illimité,30,126,,22/12,,,,n.d.,26/12,,skipass.com
+Les Contamines,Illimité,Illimité,36,102,,n.d.,38,48,pistes,n.d.,26/12,Ouvertures du 22/12,skipass.com
+Courmayeur,Illimité,"Illimité, sous conditions",40,100,,n.d.,22,33,pistes,19/20,non daté,,skiinfo.fr
+Crans-Montana,Jours offerts,2 jours par hiver,0,150,0,24/12,91.5,141.1,km,n.d.,non daté,,valais.ch
+Pays du Saint-Bernard,Jours offerts,À confirmer pour le forfait année,,,,n.d.,,,,n.d.,n.d.,"La Fouly, Champex-Lac, Vichères : pas de relevé récent",
+La Clusaz,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),50,170,,21/12,42,90,pistes,42/49,27/12,Ouvertures non datées,skipass.com / skiinfo.fr
+Le Grand-Bornand,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),10,120,,21/12,43,50,pistes,21/24,27/12,Ouvertures non datées,skipass.com / skiinfo.fr
+Les Carroz (Grand Massif),Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),5,118,,21/12,,,,n.d.,27/12,,skipass.com
+Verbier 4 Vallées,Jours offerts,"6 jours par hiver, 1 par semaine",20,68,0,22/12,291.4,297.9,km,66/70,26/12,,myswitzerland.com
+Avoriaz (Portes du Soleil),Jours offerts,"6 jours, 1 par semaine",107,167,,26/12,50,56,pistes,33/35,27/12,Ouvertures non datées,skipass.com / skiinfo.fr

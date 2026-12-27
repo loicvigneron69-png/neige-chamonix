@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neige Chamonix</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Neige">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#102a5c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:#eef3f9;--card:#fff;--ink:#12233f;--mut:#52637d;--line:#d9e2ee;--acc:#1f5fae;--track:#dfe8f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1628;--card:#14233b;--ink:#eaf1fa;--mut:#a3b4cb;--line:#25385a;--acc:#7db8f0;--track:#25385a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+header{background:#102a5c;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 18px}
+header>div,main{max-width:680px;margin:auto}
+h1{font-size:28px;margin:0;letter-spacing:-.02em;line-height:1.15}
+#maj{margin:4px 0 0;color:#cfe0f5;font-size:15px}
+#maj.vieux{color:#ffd48a;font-weight:600}
+main{padding:20px 16px}
+section[hidden]{display:none}
+h2{font-size:20px;margin:26px 4px 10px;letter-spacing:-.01em}section>h2:first-child{margin-top:0}
+.l{background:var(--card);border-radius:14px;overflow:hidden}
+.r{padding:14px 16px}.r+.r{border-top:1px solid var(--line)}
+.t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+b{font-weight:650}.big{font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+p{margin:3px 0 0}.m{color:var(--mut);font-size:14px}
+.top{display:grid;grid-template-columns:34px 1fr;gap:4px}.top>span{font-size:24px;font-weight:700;color:var(--acc);line-height:1.1}
+.bar{height:6px;border-radius:3px;background:var(--track);margin:8px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.f{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.f select{flex:1 1 150px;min-height:44px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.n{flex:none;min-width:46px;text-align:center;border-radius:8px;padding:4px 8px;font-weight:700;background:var(--track);color:var(--ink)}
+.n1{background:#ccff66;color:#1b2600}.n2{background:#ffff00;color:#2b2700}.n3{background:#ff9900;color:#2b1800}.n4{background:#d40000;color:#fff}.n5{background:#1a1a1a;color:#fff;outline:2px solid #d40000}
+.av{margin:14px 4px 0;font-size:15px}a{color:var(--acc)}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:58px;border:0;background:none;color:var(--mut);font:600 15px/1 inherit;font-family:inherit;border-top:3px solid transparent}
+nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+</style></head><body>
+<header><div><h1>Neige Chamonix</h1><p id="maj" role="status">Chargement…</p></div></header>
+<main>
+<section id="resume" role="tabpanel" aria-label="Résumé"><h2>Les 3 meilleurs spots</h2><div class="l" id="top"></div><h2>Météo de la vallée</h2><div class="l" id="meteo"></div></section>
+<section id="stations" role="tabpanel" aria-label="Stations" hidden><div class="f"><select id="acces" aria-label="Accès"><option value="">Tout le forfait</option><option>Illimité</option><option>Jours offerts</option></select><select id="tri" aria-label="Trier"><option value="haut_cm">Hauteur de neige</option><option value="neige_24h_cm">Neige sur 24 h</option><option value="ouv">Part ouverte</option></select></div><div class="l" id="liste"></div></section>
+<section id="avalanche" role="tabpanel" aria-label="Avalanche" hidden><h2>Risque par massif</h2><div class="l" id="risque"></div><p class="av">Consulte le bulletin officiel avant toute sortie hors piste : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France</a>, <a href="https://www.slf.ch/fr/" target="_blank" rel="noopener">SLF (Suisse)</a>.</p></section>
+</main>
+<nav role="tablist"><button role="tab" data-t="resume" aria-selected="true">Résumé</button><button role="tab" data-t="stations" aria-selected="false">Stations</button><button role="tab" data-t="avalanche" aria-selected="false">Avalanche</button></nav>
+<script>
+const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ok=v=>v&&v!=='n.d.',num=v=>v===''||v==null||isNaN(v)?null:+v,fr=v=>String(v).replace('.',',');
+function csv(t){const R=[[]];let c='',q=false;t=t.replace(/^\ufeff/,'').replace(/\r/g,'').trimEnd();
+ for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+ else if(x==='"')q=true;else if(x===','){R.at(-1).push(c);c=''}else if(x==='\n'){R.at(-1).push(c);c='';R.push([])}else c+=x}
+ R.at(-1).push(c);const k=R.shift();return R.map(r=>Object.fromEntries(k.map((n,i)=>[n,(r[i]||'').trim()])))}
+let S=[];const src=s=>s?' · '+h(s):'';
+function liste(){const a=$('acces').value,t=$('tri').value,L=S.filter(s=>!a||s.acces===a).map(s=>({...s,ouv:num(s.pistes_total)?num(s.pistes_ouvertes)/num(s.pistes_total):''}));
+ L.sort((x,y)=>(num(y[t])??-1)-(num(x[t])??-1)||(num(y.haut_cm)??-1)-(num(x.haut_cm)??-1));
+ const M=Math.max(1,...S.map(s=>num(s.haut_cm)||0));
+ $('liste').innerHTML=L.map(s=>{const H=num(s.haut_cm),b=num(s.bas_cm),n=num(s.neige_24h_cm),d=[];
+ if(b!==null)d.push('Bas '+fr(b)+' cm');d.push(n===null?'24 h : n.d.':'24 h : '+fr(n)+' cm');if(ok(s.derniere_chute))d.push('dernière chute '+h(s.derniere_chute));
+ const o=[];if(num(s.pistes_total))o.push(fr(s.pistes_ouvertes||'?')+'/'+fr(s.pistes_total)+' '+h(s.unite));if(ok(s.remontees))o.push('remontées '+h(s.remontees));
+ return `<div class="r"><div class="t"><b>${h(s.station)}</b><span class="big">${H===null?'n.d.':fr(H)+' cm'}</span></div><div class="bar"><i style="width:${(H||0)/M*100}%"></i></div><p>${d.join(' · ')}</p><p>${o.length?'Ouvert : '+o.join(' · '):'Ouvertures : n.d.'}</p>${s.condition!=='Illimité'?`<p><b>${h(s.condition)}</b></p>`:''}${s.note?`<p>${h(s.note)}</p>`:''}<p class="m">Relevé : ${h(s.releve)}${src(s.source)}</p></div>`}).join('')}
+async function charge(){try{
+ const g=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw 0;return r.text()};
+ const [s,t,r,m,j]=await Promise.all(['stations.csv','top.csv','risque.csv','meteo.csv','maj.json'].map(g));S=csv(s);liste();
+ $('top').innerHTML=csv(t).map(x=>`<div class="r top"><span>${h(x.rang)}</span><div><b>${h(x.station)}</b><p>${h(x.raison)}</p><p class="m">Relevé : ${h(x.releve)}</p></div></div>`).join('');
+ $('meteo').innerHTML=csv(m).map(x=>`<div class="r"><b>${h(x.jour)}</b>${ok(x.neige)||ok(x.vent)?`<p>${h(x.neige)}</p><p>Vent : ${h(x.vent)}</p>${ok(x.limite)?`<p>Limite pluie-neige : ${h(x.limite)}</p>`:''}`:'<p>Prévision non disponible</p>'}${x.source?`<p class="m">${h(x.source)}</p>`:''}</div>`).join('');
+ $('risque').innerHTML=csv(r).map(x=>{const n=/^[1-5]$/.test(x.niveau)?x.niveau:'';return `<div class="r"><div class="t"><b>${h(x.massif)}</b><span class="n n${n}">${n?n+' / 5':'n.d.'}</span></div><p>${h(x.domaines)}</p>${ok(x.probleme)?`<p>${h(x.probleme)}</p>`:''}<p class="m">Valable : ${h(x.valable)}${src(x.source)}</p></div>`}).join('');
+ const d=new Date(JSON.parse(j).at),v=Date.now()-d>864e5;$('maj').className=v?'vieux':'';
+ $('maj').textContent='Mis à jour le '+d.toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+(v?' : relevés de plus de 24 h':'')+(navigator.onLine?'':' (hors ligne)');
+}catch(e){if(!S.length)$('maj').textContent='Relevés indisponibles. Vérifie le réseau puis rouvre l’application.'}}
+$('acces').onchange=$('tri').onchange=liste;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{const y=x===b;x.setAttribute('aria-selected',y);$(x.dataset.t).hidden=!y});scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)charge()});addEventListener('online',charge);
+charge();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
