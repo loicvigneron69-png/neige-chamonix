@@ -1,0 +1,20 @@
+name: Notification du soir
+on:
+  push:
+    branches: [main]
+    paths: [data/maj.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --prefix "$RUNNER_TEMP/n" --ignore-scripts --no-audit --no-fund web-push@3.6.7
+      - run: node .github/notification/envoi.js
+        env:
+          NODE_PATH: ${{ runner.temp }}/n/node_modules
+          NOTIF_NEIGE: ${{ secrets.NOTIF_NEIGE }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

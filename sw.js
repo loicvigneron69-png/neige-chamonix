@@ -16,3 +16,7 @@ self.addEventListener('fetch',e=>{
     finally{clearTimeout(t)}
   })());
 });
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){}
+  e.waitUntil(self.registration.showNotification(d.title||'Neige Chamonix',{body:d.body||'Les relevés du soir sont arrivés.',icon:'icone-192.png',tag:'soir'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():self.clients.openWindow('./')))});

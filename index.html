@@ -39,11 +39,13 @@ p{margin:3px 0 0}.m{color:var(--mut);font-size:14px}
 nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom)}
 nav button{flex:1;min-height:58px;border:0;background:none;color:var(--mut);font:600 15px/1 inherit;font-family:inherit;border-top:3px solid transparent}
 nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+.b{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:#1f5fae;color:#fff;font:600 16px/1.2 inherit;font-family:inherit}.b:disabled{opacity:.6}
+#ncode p{margin-top:14px}textarea{width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 </style></head><body>
 <header><div><h1>Neige Chamonix</h1><p id="maj" role="status">Chargement…</p></div></header>
 <main>
-<section id="resume" role="tabpanel" aria-label="Résumé"><h2>Les 3 meilleurs spots</h2><div class="l" id="top"></div><h2>Météo de la vallée</h2><div class="l" id="meteo"></div></section>
+<section id="resume" role="tabpanel" aria-label="Résumé"><h2>Les 3 meilleurs spots</h2><div class="l" id="top"></div><h2>Météo de la vallée</h2><div class="l" id="meteo"></div><h2>Notification de 19 h</h2><div class="l"><div class="r"><p id="ninfo">Reçois chaque soir les 3 spots de demain, la neige fraîche et le risque d’avalanche.</p><button class="b" id="nact">Activer la notification</button><div id="ncode" hidden><p><b>1.</b> Copie ce code. Il est personnel : ne le partage pas.</p><textarea id="ntxt" readonly rows="3" aria-label="Code de notification"></textarea><button class="b" id="ncop">Copier le code</button><p><b>2.</b> <a href="https://github.com/loicvigneron69-png/neige-chamonix/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvre la page des secrets GitHub</a>. Dans « Name », écris <b>NOTIF_NEIGE</b>. Dans « Secret », colle le code, puis touche « Add secret ».</p></div></div></div></section>
 <section id="stations" role="tabpanel" aria-label="Stations" hidden><div class="f"><select id="acces" aria-label="Accès"><option value="">Tout le forfait</option><option>Illimité</option><option>Jours offerts</option></select><select id="tri" aria-label="Afficher par"><option value="haut_cm">Hauteur de neige</option><option value="fraiche">Neige fraîche 24 h</option><option value="ouv">Part ouverte</option></select></div><div class="l" id="liste"></div></section>
 <section id="avalanche" role="tabpanel" aria-label="Avalanche" hidden><h2>Risque par massif</h2><div class="l" id="risque"></div><p class="av">Consulte le bulletin officiel avant toute sortie hors piste : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France</a>, <a href="https://www.slf.ch/fr/" target="_blank" rel="noopener">SLF (Suisse)</a>.</p></section>
 </main>
@@ -83,5 +85,15 @@ async function charge(){try{
 $('acces').onchange=$('tri').onchange=liste;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{const y=x===b;x.setAttribute('aria-selected',y);$(x.dataset.t).hidden=!y});scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)charge()});addEventListener('online',charge);
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator)){$('nact').hidden=true;$('ninfo').textContent='Pour activer la notification, ouvre l’application depuis son icône sur l’écran d’accueil.'}
+$('nact').onclick=async()=>{const B=$('nact'),I=$('ninfo');B.disabled=true;try{
+ if(await Notification.requestPermission()!=='granted'){I.textContent='Notifications refusées. Autorise-les dans Réglages > Notifications > Neige, puis réessaie.';return}
+ const g=await navigator.serviceWorker.ready,old=await g.pushManager.getSubscription();if(old)await old.unsubscribe();
+ const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),pub=new Uint8Array(await crypto.subtle.exportKey('raw',k.publicKey)),priv=(await crypto.subtle.exportKey('jwk',k.privateKey)).d;
+ const abo=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub});
+ $('ntxt').value=btoa(JSON.stringify({abo,pub:b64(pub),priv}));$('ncode').hidden=false;I.textContent='Notifications autorisées sur ce téléphone. Il reste deux étapes :';B.hidden=true;
+}catch(e){I.textContent='L’activation a échoué ('+(e.message||e.name)+'). Réessaie avec du réseau.'}finally{B.disabled=false}};
+$('ncop').onclick=async()=>{try{await navigator.clipboard.writeText($('ntxt').value);$('ncop').textContent='Code copié'}catch(_){$('ntxt').focus();$('ntxt').select()}};
 charge();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
