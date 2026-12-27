@@ -2,7 +2,7 @@ station,acces,condition,bas_cm,haut_cm,neige_24h_cm,derniere_chute,pistes_ouvert
 Grands Montets,Illimité,Illimité,,270,0,23/12,20,21,pistes,8/8,27/12,,montblancnaturalresort.com
 La Flégère,Illimité,Illimité,,185,0,21/12,21,24,pistes,7/7,27/12,,montblancnaturalresort.com
 Brévent,Illimité,Illimité,,150,0,21/12,19,21,pistes,12/12,27/12,,montblancnaturalresort.com
-Balme,Illimité,Illimité,,100,0,22/12,23,27,pistes,9/9,27/12,,montblancnaturalresort.com
+Balme,Illimité,Illimité,,100,0,22/12,23,27,pistes,8/9,27/12,,montblancnaturalresort.com
 Aiguille du Midi,Illimité,Illimité,,320,0,24/12,,,pistes,3/3,27/12,Nombre de pistes non publié,montblancnaturalresort.com
 Les Houches,Illimité,Illimité,,55,0,21/12,27,44,pistes,12/14,27/12,Neige dure,montblancnaturalresort.com
 Megève,Illimité,Illimité,,,0,22/12,66,91,pistes,23/29,27/12,Rochebrune et Mont d'Arbois. Hauteur contradictoire : 3 ou 300 cm selon la source,montblancnaturalresort.com
@@ -11,7 +11,7 @@ Combloux,Illimité,Illimité,30,126,,21/12,37,61,pistes,16/22,26/12,,skipass.com
 La Giettaz,Illimité,Illimité,30,126,,22/12,38,61,pistes,16/22,26/12,"Total des pistes et remontées : skiinfo.fr, non daté",skipass.com / skiinfo.fr
 Les Contamines,Illimité,Illimité,35,102,,n.d.,38,48,pistes,19/25,27/12,"Dernière chute publiée (21/11) douteuse, non reprise",skipass.com
 Courmayeur,Illimité,"Illimité, sous conditions",40,100,,n.d.,22,33,pistes,19/20,26/12,Aucune chute publiée sur les 5 jours précédant le relevé,skiinfo.fr
-Crans-Montana,Jours offerts,2 jours par hiver,0,150,,24/12,91.5,141.1,km,22/24,26/12,Neige 24 h non reprise : relevé de plus d'un jour,myswitzerland.com
+Crans-Montana,Jours offerts,2 jours par hiver,0,150,0,24/12,91.5,141.1,km,22/24,27/12,,myswitzerland.com
 Pays du Saint-Bernard,Jours offerts,À confirmer pour le forfait année,65,85,0,22/12,15.0,15.0,km,4/4,27/12,"Chiffres de La Fouly. Champex-Lac : 20 à 82 cm, 14 km sur 15, 4/4 remontées. Vichères : pas de relevé récent",myswitzerland.com
 La Clusaz,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),50,170,,21/12,44,,pistes,42/49,27/12,"Total des pistes contradictoire selon la source. Remontées : skiinfo.fr, non daté",skipass.com / skiinfo.fr
 Le Grand-Bornand,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),10,112,2,27/12,43,50,pistes,21/24,27/12,Neige fraîche : 2 cm publiés pour le 27/12,skipass.com / skiinfo.fr
