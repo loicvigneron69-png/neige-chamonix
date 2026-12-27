@@ -1,20 +1,20 @@
 station,acces,condition,bas_cm,haut_cm,neige_24h_cm,derniere_chute,pistes_ouvertes,pistes_total,unite,remontees,releve,note,source
-Grands Montets,Illimité,Illimité,,270,0,23/12,20,21,pistes,8/8,27/12,,montblancnaturalresort.com
-La Flégère,Illimité,Illimité,,185,0,21/12,21,24,pistes,7/7,27/12,,montblancnaturalresort.com
-Brévent,Illimité,Illimité,,150,0,21/12,19,21,pistes,12/12,27/12,,montblancnaturalresort.com
-Balme,Illimité,Illimité,,100,0,22/12,23,27,pistes,8/9,27/12,,montblancnaturalresort.com
-Aiguille du Midi,Illimité,Illimité,,320,0,24/12,,,pistes,3/3,27/12,Nombre de pistes non publié,montblancnaturalresort.com
-Les Houches,Illimité,Illimité,,55,0,21/12,27,44,pistes,12/14,27/12,Neige dure,montblancnaturalresort.com
-Megève,Illimité,Illimité,,,0,22/12,66,91,pistes,23/29,27/12,Rochebrune et Mont d'Arbois. Hauteur contradictoire : 3 ou 300 cm selon la source,montblancnaturalresort.com
+Grands Montets,Illimité,Illimité,,270,0,23/12,20,21,pistes,8/8,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
+La Flégère,Illimité,Illimité,,185,0,21/12,22,24,pistes,7/7,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
+Brévent,Illimité,Illimité,,150,0,21/12,19,21,pistes,12/12,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
+Balme,Illimité,Illimité,,100,0,22/12,24,27,pistes,8/9,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
+Aiguille du Midi,Illimité,Illimité,,320,0,24/12,,,pistes,3/3,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée. Nombre de pistes non publié,montblancnaturalresort.com
+Les Houches,Illimité,Illimité,,55,0,21/12,27,44,pistes,12/14,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée. Neige dure,montblancnaturalresort.com
+Megève,Illimité,Illimité,,,0,22/12,66,91,pistes,23/29,27/12,"Rochebrune et Mont d'Arbois. Pistes et remontées : relevé de la mi-journée, avant fermeture. Hauteur contradictoire : 3 ou 300 cm selon la source",montblancnaturalresort.com
 Saint-Gervais,Illimité,Illimité,0,75,,21/12,32,54,pistes,25/31,27/12,"Total des pistes et remontées : skiinfo.fr, 26/12",skipass.com / lumiplan.pro / skiinfo.fr
 Combloux,Illimité,Illimité,30,126,,21/12,37,61,pistes,16/22,26/12,,skipass.com / skiinfo.fr
-La Giettaz,Illimité,Illimité,30,126,,22/12,38,61,pistes,16/22,26/12,"Total des pistes et remontées : skiinfo.fr, non daté",skipass.com / skiinfo.fr
-Les Contamines,Illimité,Illimité,35,102,,n.d.,38,48,pistes,19/25,27/12,"Dernière chute publiée (21/11) douteuse, non reprise",skipass.com
-Courmayeur,Illimité,"Illimité, sous conditions",40,100,,n.d.,22,33,pistes,19/20,26/12,Aucune chute publiée sur les 5 jours précédant le relevé,skiinfo.fr
-Crans-Montana,Jours offerts,2 jours par hiver,0,150,0,24/12,91.5,141.1,km,22/24,27/12,,myswitzerland.com
-Pays du Saint-Bernard,Jours offerts,À confirmer pour le forfait année,65,85,0,22/12,15.0,15.0,km,4/4,27/12,"Chiffres de La Fouly. Champex-Lac : 20 à 82 cm, 14 km sur 15, 4/4 remontées. Vichères : pas de relevé récent",myswitzerland.com
-La Clusaz,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),50,170,,21/12,44,,pistes,42/49,27/12,"Total des pistes contradictoire selon la source. Remontées : skiinfo.fr, non daté",skipass.com / skiinfo.fr
-Le Grand-Bornand,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),10,112,2,27/12,43,50,pistes,21/24,27/12,Neige fraîche : 2 cm publiés pour le 27/12,skipass.com / skiinfo.fr
+La Giettaz,Illimité,Illimité,30,126,0,22/12,38,61,pistes,16/22,27/12,,skiinfo.fr / skipass.com
+Les Contamines,Illimité,Illimité,,102,,21/12,39,49,pistes,21/25,27/12,Hauteur en bas contradictoire : 0 ou 35 cm selon la source,hauteurdeneige.com / ski.fr
+Courmayeur,Illimité,"Illimité, sous conditions",40,100,4,27/12,22,33,pistes,19/20,27/12,Neige fraîche : 4 cm publiés pour le 27/12,skiinfo.fr
+Crans-Montana,Jours offerts,2 jours par hiver,0,150,0,24/12,88.3,141.1,km,21/24,27/12,,myswitzerland.com
+Pays du Saint-Bernard,Jours offerts,À confirmer pour le forfait année,65,85,0,22/12,15.0,15.0,km,4/4,27/12,"Chiffres de La Fouly. Champex-Lac : 20 à 82 cm, 14 km sur 15, 4/4 remontées. Vichères : 0 à 70 cm, 9.4 km sur 15.8, 5/5 remontées",myswitzerland.com
+La Clusaz,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),50,170,,21/12,44,,pistes,42/49,27/12,"Total des pistes et hauteur en haut contradictoires selon la source. Remontées : skiinfo.fr, non daté",skipass.com / skiinfo.fr
+Le Grand-Bornand,Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),10,112,,n.d.,43,50,pistes,21/24,27/12,"Neige fraîche du 27/12 contradictoire : 2 cm à la mi-journée, 0 cm le soir. Chute précédente : 21/12",skipass.com / skiinfo.fr
 Les Carroz (Grand Massif),Jours offerts,Pass Découverte : 1 jour dans la station (5 jours au total),5,119,0,21/12,24,29,pistes,14/16,27/12,,skiinfo.fr / skipass.com
-Verbier 4 Vallées,Jours offerts,"6 jours par hiver, 1 par semaine",20,66,0,22/12,273.1,297.9,km,65/70,27/12,,myswitzerland.com
-Avoriaz (Portes du Soleil),Jours offerts,"6 jours, 1 par semaine",107,167,,26/12,50,56,pistes,33/35,26/12,"Ouvertures : skiinfo.fr, non daté. Quantité de la dernière chute non publiée",skipass.com / skiinfo.fr
+Verbier 4 Vallées,Jours offerts,"6 jours par hiver, 1 par semaine",20,66,0,22/12,294.7,297.9,km,69/70,27/12,"Neige de printemps, humide",myswitzerland.com
+Avoriaz (Portes du Soleil),Jours offerts,"6 jours, 1 par semaine",107,167,,26/12,47,56,pistes,33/35,27/12,"Total des pistes et remontées : skiinfo.fr, non daté. Quantité de la dernière chute contradictoire",skipass.com / skiinfo.fr
