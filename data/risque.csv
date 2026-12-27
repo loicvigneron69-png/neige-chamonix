@@ -1,7 +1,7 @@
 massif,domaines,niveau,probleme,valable,source
 Mont-Blanc,"Vallée de Chamonix, Les Contamines, Saint-Gervais",2,"Plaques à vent, avalanches de glissement, couche fragile enfouie au-dessus de 2500 m. Niveau 2 au-dessus de 2000 m, 1 en dessous",28/12,beyondmaps.app (BERA Météo-France)
 Aravis,"Megève, La Giettaz, La Clusaz, Le Grand-Bornand",2,"Plaques à vent, avalanches de glissement. Niveau 2 au-dessus de 2000 m, 1 en dessous",28/12,beyondmaps.app (BERA Météo-France)
-Beaufortain,Versant Hauteluce des Contamines,2,"Avalanches de glissement, rares plaques à vent",28/12,bulletin-avalanche.fr (BERA)
-Chablais,Avoriaz,2,"Plaques à vent, avalanches de glissement",27/12,bulletin-avalanche.fr (BERA)
+Beaufortain,Versant Hauteluce des Contamines,2,"Plaques à vent, avalanches de glissement. Niveau 2 au-dessus de 1800 m, 1 en dessous",28/12,beyondmaps.app (BERA Météo-France)
+Chablais,Avoriaz,2,"Plaques à vent, avalanches de glissement, couche fragile au-dessus de 2500 m. Niveau 2 au-dessus de 2000 m, 1 en dessous",28/12,beyondmaps.app (BERA Météo-France)
 Val Veny et Val Ferret,Courmayeur,2,"Plaques à vent, neige mouillée. Niveau 2 au-dessus de 2300 m, 1 en dessous",27/12,regione.vda.it
-Valais,"Crans-Montana, Verbier, Saint-Bernard",2,"Plaques à vent, avalanches de glissement",27/12,natural-hazards.ch (SLF)
+Valais,"Crans-Montana, Verbier, Saint-Bernard",2,"Plaques à vent, toutes expositions au-dessus de 2000 m. Valable jusqu'au 28/12 à 17 h",28/12,natural-hazards.ch (SLF)
