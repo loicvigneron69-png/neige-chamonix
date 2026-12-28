@@ -12,79 +12,211 @@
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:light dark;--bg:#eef3f9;--card:#fff;--ink:#12233f;--mut:#52637d;--line:#d9e2ee;--acc:#1f5fae;--track:#dfe8f3}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1628;--card:#14233b;--ink:#eaf1fa;--mut:#a3b4cb;--line:#25385a;--acc:#7db8f0;--track:#25385a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-header{background:#102a5c;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 18px}
-header>div,main{max-width:680px;margin:auto}
-h1{font-size:28px;margin:0;letter-spacing:-.02em;line-height:1.15}
-#maj{margin:4px 0 0;color:#cfe0f5;font-size:15px}
-#maj.vieux{color:#ffd48a;font-weight:600}
-main{padding:20px 16px}
-section[hidden]{display:none}
-h2{font-size:20px;margin:26px 4px 10px;letter-spacing:-.01em}section>h2:first-child{margin-top:0}
-.l{background:var(--card);border-radius:14px;overflow:hidden}
-.r{padding:14px 16px}.r+.r{border-top:1px solid var(--line)}
-.t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-b{font-weight:650}.big{font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-p{margin:3px 0 0}.m{color:var(--mut);font-size:14px}
-.top{display:grid;grid-template-columns:34px 1fr;gap:4px}.top>span{font-size:24px;font-weight:700;color:var(--acc);line-height:1.1}
-.bar{height:6px;border-radius:3px;background:var(--track);margin:8px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
-.f{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.f select{flex:1 1 150px;min-height:44px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 10px}
-.n{flex:none;min-width:46px;text-align:center;border-radius:8px;padding:4px 8px;font-weight:700;background:var(--track);color:var(--ink)}
-.n1{background:#ccff66;color:#1b2600}.n2{background:#ffff00;color:#2b2700}.n3{background:#ff9900;color:#2b1800}.n4{background:#d40000;color:#fff}.n5{background:#1a1a1a;color:#fff;outline:2px solid #d40000}
-.av{margin:14px 4px 0;font-size:15px}a{color:var(--acc)}
-nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom)}
-nav button{flex:1;min-height:58px;border:0;background:none;color:var(--mut);font:600 15px/1 inherit;font-family:inherit;border-top:3px solid transparent}
-nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
-.b{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:#1f5fae;color:#fff;font:600 16px/1.2 inherit;font-family:inherit}.b:disabled{opacity:.6}
-#ncode p{margin-top:14px}textarea{width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-</style></head><body>
-<header><div><h1>Neige Chamonix</h1><p id="maj" role="status">Chargement…</p></div></header>
+:root{color-scheme:light;--bg:#fff;--ink:#10233d;--mut:#55667e;--line:#dfe5ed;--acc:#1560b8;--soft:#e8f0fa;--new:#c8371f;--glass:#ffffffd9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1727;--ink:#edf3fb;--mut:#a5b5ca;--line:#26364e;--acc:#86bdf5;--soft:#1a2a42;--new:#ff9a80;--glass:#0d1727d9}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1727;--ink:#edf3fb;--mut:#a5b5ca;--line:#26364e;--acc:#86bdf5;--soft:#1a2a42;--new:#ff9a80;--glass:#0d1727d9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+.w{max-width:640px;margin:auto;padding-inline:20px}
+.num,h1,h2,.nom{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+p{margin:0}[hidden]{display:none!important}a{color:var(--acc)}
+button,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}
+
+/* bande sous la barre d’état, dont le texte est blanc */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--a);z-index:4}
+/* ciel */
+.ciel{position:relative;isolation:isolate;color:#fff;background:linear-gradient(var(--a),var(--b) 78%);padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.ciel svg{position:absolute;inset:auto 0 -1px;width:100%;height:330px;z-index:-1;display:block}
+body,body[data-h=jour]{--a:#1557a6;--b:#7fb8e8;--m1:#c5dcf0;--m2:#fff;--o:#8fb0d4;--r:#5f7fa8;--f:#1d4a63;--astre:#fff6d8}
+body[data-h=aube]{--a:#2c3f7d;--b:#f6b9a0;--m1:#d9a9b5;--m2:#ffdccb;--o:#9a7fa8;--r:#6d5f91;--f:#2f3a63;--astre:#ffe9c9}
+body[data-h=soir]{--a:#28295f;--b:#ee8f7d;--m1:#b97f9f;--m2:#ffb79f;--o:#7e5c91;--r:#584a80;--f:#262a55;--astre:#ffd2a8}
+body[data-h=nuit]{--a:#071127;--b:#2a4674;--m1:#3f5b88;--m2:#a9bfde;--o:#5a769f;--r:#3b5480;--f:#0e1d38;--astre:#eef3ff}
+.ciel h1{font-size:18px;margin:0;font-weight:700}
+#maj{font-size:14px;opacity:.95}#maj.vieux{font-weight:700;text-decoration:underline}
+.une{padding:26px 0 232px}.une p{font-size:17px;font-weight:500}
+.une strong{display:block;font-size:clamp(44px,13vw,64px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin-top:2px}
+.etoiles{display:none}body[data-h=nuit] .etoiles{display:block}
+.chif{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:2px}
+.geant{font-size:clamp(68px,21vw,96px);line-height:.9;font-weight:800;letter-spacing:-.045em}.geant small{font-size:.32em;letter-spacing:0;margin-left:.12em;font-weight:700}
+.chif dl{margin:0;display:grid;gap:3px}.chif dl div{display:flex;gap:8px;justify-content:flex-end;align-items:baseline}
+dt{color:var(--mut);font-size:14px;order:2;width:74px}dd{margin:0;font-size:19px;font-weight:750}.new{color:var(--new)}
+.pq{margin-top:14px}
+
+h2{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin:34px 0 8px}
+.vue>.w>h2:first-child{margin-top:calc(22px + env(safe-area-inset-top,0px));font-size:34px;font-weight:800}
+details,.lig{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto 14px;gap:12px;align-items:center;padding:12px 0;min-height:72px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.nom{font-size:17px;font-weight:700;line-height:1.2;display:block}
+.cm{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.cm small{font-size:14px;letter-spacing:0;font-weight:650}
+.det{padding:0 0 16px 60px;font-size:15px;display:grid;gap:6px}
+.ring{width:48px;height:48px;display:block}.ring text{font:700 13px ui-rounded,-apple-system,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.jauge{height:5px;border-radius:3px;background:var(--soft);margin-top:7px;overflow:hidden}.jauge i{display:block;height:100%;background:var(--acc);border-radius:3px}
+
+.jours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:18px;padding:5px}
+.jours button{border:0;background:none;border-radius:14px;padding:10px 2px;display:grid;justify-items:center;gap:3px;font-size:14px;cursor:pointer}
+.jours svg{width:40px;height:40px}.jours b{font-size:15px}
+.jours [aria-pressed=true]{background:var(--bg);box-shadow:0 1px 5px #10233d2b}
+#mdet{padding:14px 4px 0;display:grid;gap:9px}#mdet div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px}#mdet span{color:var(--mut)}
+
+.lien{width:100%;border:0;background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;cursor:pointer;margin-top:30px}
+.niv{white-space:nowrap;flex:none;border-radius:12px;padding:8px 13px;font-size:22px;font-weight:800;line-height:1;background:var(--line)}.niv small{font-size:14px}
+.n1{background:#ccff66;color:#1b2600}.n2{background:#ffff00;color:#2b2700}.n3{background:#ff9900;color:#2b1800}.n4{background:#d40000;color:#fff}.n5{background:#1a1a1a;color:#fff;box-shadow:0 0 0 2px #d40000}
+.notif{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:14px;padding:16px 0;border-top:1px solid var(--line)}
+.notif button{border:0;border-radius:22px;min-height:44px;padding:0 18px;background:var(--acc);color:var(--bg);font-weight:650;flex:none}
+
+.seg{display:flex;background:var(--soft);border-radius:13px;padding:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;min-height:44px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;padding:0 4px}
+.seg [aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #10233d2b}
+.leg{margin:10px 0}.grp{padding:20px 0 8px;font-weight:650;color:var(--mut);font-size:15px}
+
+.lig{padding:18px 0;display:grid;gap:8px}.lig header{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ech{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.ech i{height:9px;border-radius:3px;background:var(--soft);box-shadow:none}
+.ech i.n1{background:#ccff66}.ech i.n2{background:#ff0}.ech i.n3{background:#f90}.ech i.n4{background:#d40000}.ech i.n5{background:#1a1a1a}
+.ech i[class]{box-shadow:inset 0 0 0 1px #0003}
+
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:flex;max-width:640px;margin:auto}
+nav button{flex:1;border:0;background:none;min-height:60px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+nav [aria-selected=true]{color:var(--acc)}nav [aria-selected=true] svg{fill:color-mix(in srgb,currentColor 22%,transparent)}
+.code{display:grid;gap:12px;padding-bottom:16px}.code p{overflow-wrap:anywhere}textarea{width:100%;font:16px/1.4 ui-monospace,monospace;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}.b{border:0;border-radius:24px;min-height:48px;background:var(--acc);color:var(--bg);font-weight:650}button:disabled{opacity:.6}
+@media(prefers-reduced-motion:no-preference){.vue{animation:v .28s ease-out}@keyframes v{from{opacity:.3;transform:translateY(6px)}}}
+</style></head><body data-h="jour">
 <main>
-<section id="resume" role="tabpanel" aria-label="Résumé"><h2>Les 3 meilleurs spots</h2><div class="l" id="top"></div><h2>Météo de la vallée</h2><div class="l" id="meteo"></div><h2>Notification de 19 h</h2><div class="l"><div class="r"><p id="ninfo">Reçois chaque soir les 3 spots de demain, la neige fraîche et le risque d’avalanche.</p><button class="b" id="nact">Activer la notification</button><div id="ncode" hidden><p><b>1.</b> Copie ce code. Il est personnel : ne le partage pas.</p><textarea id="ntxt" readonly rows="3" aria-label="Code de notification"></textarea><button class="b" id="ncop">Copier le code</button><p><b>2.</b> <a href="https://github.com/loicvigneron69-png/neige-chamonix/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvre la page des secrets GitHub</a>. Dans « Name », écris <b>NOTIF_NEIGE</b>. Dans « Secret », colle le code, puis touche « Add secret ».</p></div></div></div></section>
-<section id="stations" role="tabpanel" aria-label="Stations" hidden><div class="f"><select id="acces" aria-label="Accès"><option value="">Tout le forfait</option><option>Illimité</option><option>Jours offerts</option></select><select id="tri" aria-label="Afficher par"><option value="haut_cm">Hauteur de neige</option><option value="fraiche">Neige fraîche 24 h</option><option value="ouv">Part ouverte</option></select></div><div class="l" id="liste"></div></section>
-<section id="avalanche" role="tabpanel" aria-label="Avalanche" hidden><h2>Risque par massif</h2><div class="l" id="risque"></div><p class="av">Consulte le bulletin officiel avant toute sortie hors piste : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France</a>, <a href="https://www.slf.ch/fr/" target="_blank" rel="noopener">SLF (Suisse)</a>.</p></section>
+<section class="vue" id="resume" role="tabpanel" aria-label="Résumé">
+ <div class="ciel">
+  <svg viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <g class="etoiles" fill="#fff"><circle cx="272" cy="44" r="1.2"/><circle cx="290" cy="90" r="1"/><circle cx="352" cy="96" r="1.3"/><circle cx="368" cy="30" r="1"/><circle cx="18" cy="110" r="1"/></g>
+   <circle cx="322" cy="52" r="19" fill="var(--astre)"/>
+   <!-- arrière-plan : Tacul, Maudit, mont Blanc, dôme et aiguille du Goûter -->
+   <path fill="var(--m2)" d="M150 330V196l22-14 20-20 12 3 16-20 12 6 16-18 14-9 10-3 12 4 16 15 16 8 14-2 14 14 12 18 16 10 18 22v120z"/>
+   <path fill="var(--m1)" d="M272 121l12 4 16 15 16 8 14-2 14 14 12 18 16 10 18 22v120h-96l12-46-18-30 10-28-20-26 8-30-16-22z"/>
+   <path fill="var(--m1)" d="M204 165l16-20-4 26 12 22-10 18 8 40-28-40zM232 151l16-18-6 30 14 24-8 26-14-24 6-18z"/>
+   <path fill="var(--o)" opacity=".75" d="M330 146l14 14 12 18-14 22-6-18-10-8zM300 204l14 26 20 14-8 30-20-22zM352 216l12 22 26 18v40l-30-26zM262 214l10 26-8 30-14-24z"/>
+   <!-- aiguilles : Verte et Drus, aiguilles de Chamonix, Midi -->
+   <path fill="var(--r)" d="M0 330V186l14-22 10 6 14-38 9-20 8 12 7-6 12 32 8-12 9 30 14 18 12-8 9-30 7 14 6-26 8 24 7-20 9 30 10 8 8-26 6 12 8-36 3-13 3 13 9 33 14 20 16 14 24 26 40 34 77 44v60z"/>
+   <path fill="var(--m2)" d="M14 164l10 6 14-38 9-20 6 30-10 22-5 30-14-14-14 26-10-8v-12zM62 118l12 32 4 30-12-10-6-28zM123 152l7 14-6 34-12-14zM144 164l7-20 3 34-8 14zM176 156l6 12-3 32-9-14zM190 132l3-13 3 13 4 34-9 16-7-14z"/>
+   <path fill="var(--o)" opacity=".6" d="M47 112l8 12 7-6-4 30 8 40-16 26-6-32 6-32zM193 119l3 13 9 33 14 20 6 36-22-22-8-30z"/>
+   <!-- forêt puis pente de neige -->
+   <path id="foret" fill="var(--f)"/>
+   <path fill="var(--bg)" d="M0 296c60-22 118-20 186-8s140 16 204-12v54H0z"/>
+  </svg>
+  <div class="w"><h1>Neige Chamonix</h1><p id="maj" role="status">Chargement…</p>
+   <div class="une"><p id="quand"></p><strong class="nom" id="n1"></strong></div></div>
+ </div>
+ <div class="w">
+  <div class="chif" id="c1"></div><p class="pq" id="r1"></p>
+  <h2>Deux autres bons choix</h2><div id="top"></div>
+  <h2>Météo de la vallée</h2><div class="jours" id="jours"></div><div id="mdet" aria-live="polite"></div>
+  <button class="lien" id="versav"></button>
+  <div class="notif"><p><b>Notification de 19 h</b><br><span class="mut" id="ninfo">Les 3 spots de demain, la neige fraîche et le risque d’avalanche.</span></p><button type="button" id="nact">Activer</button></div>
+  <div class="code" id="ncode" hidden><p><b>1.</b> Copie ce code. Il est personnel : ne le partage pas.</p><textarea id="ntxt" readonly rows="3" aria-label="Code de notification"></textarea><button class="b" type="button" id="ncop">Copier le code</button><p><b>2.</b> <a href="https://github.com/loicvigneron69-png/neige-chamonix/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvre la page des secrets GitHub</a>. Dans « Name », écris <b>NOTIF_NEIGE</b>. Dans « Secret », colle le code, puis touche « Add secret ».</p></div>
+ </div>
+</section>
+<section class="vue" id="stations" role="tabpanel" aria-label="Stations" hidden><div class="w"><h2>Stations</h2>
+ <div class="seg" id="acces" role="group" aria-label="Accès"><button data-v="">Tout</button><button data-v="Illimité">Illimité</button><button data-v="Jours offerts">Jours offerts</button></div>
+ <div class="seg" id="tri" role="group" aria-label="Classer par"><button data-v="haut">Hauteur</button><button data-v="frais">Neige fraîche</button></div>
+ <p class="mut leg" id="leg"></p><div id="liste"></div></div></section>
+<section class="vue" id="avalanche" role="tabpanel" aria-label="Avalanche" hidden><div class="w"><h2>Risque d’avalanche</h2>
+ <p class="mut leg">Consulte le bulletin officiel avant toute sortie hors piste : <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener">Météo-France</a>, <a href="https://www.slf.ch/fr/" target="_blank" rel="noopener">SLF (Suisse)</a>.</p><div id="risque"></div></div></section>
 </main>
-<nav role="tablist"><button role="tab" data-t="resume" aria-selected="true">Résumé</button><button role="tab" data-t="stations" aria-selected="false">Stations</button><button role="tab" data-t="avalanche" aria-selected="false">Avalanche</button></nav>
+<nav><div role="tablist">
+<button role="tab" data-t="resume" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 2-3 7 9z"/><circle cx="18" cy="5" r="2"/></svg>Résumé</button>
+<button role="tab" data-t="stations" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 4 21 8M12 6v5M7 11h10v7H7zM7 14.500h10"/></svg>Stations</button>
+<button role="tab" data-t="avalanche" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 10v4M12 17v.01"/></svg>Avalanche</button></div></nav>
 <script>
+{
 const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const ok=v=>v&&v!=='n.d.',num=v=>v===''||v==null||isNaN(v)?null:+v,fr=v=>String(v).replace('.',',');
 function csv(t){const R=[[]];let c='',q=false;t=t.replace(/^\ufeff/,'').replace(/\r/g,'').trimEnd();
  for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
  else if(x==='"')q=true;else if(x===','){R.at(-1).push(c);c=''}else if(x==='\n'){R.at(-1).push(c);c='';R.push([])}else c+=x}
  R.at(-1).push(c);const k=R.shift();return R.map(r=>Object.fromEntries(k.map((n,i)=>[n,(r[i]||'').trim()])))}
-let S=[];const src=s=>s?' · '+h(s):'';
-const jour=x=>{const m=/^(\d\d)\/(\d\d)$/.exec(x||'');return m?((+m[2]+5)%12)*31+ +m[1]:-1};
-function fraiche(L){const F=L.filter(s=>num(s.neige_24h_cm)>0).sort((x,y)=>num(y.neige_24h_cm)-num(x.neige_24h_cm)),Z=L.filter(s=>num(s.neige_24h_cm)===0),N=L.filter(s=>num(s.neige_24h_cm)===null),M=F.length?num(F[0].neige_24h_cm):1;
- let o=F.map(s=>`<div class="r"><div class="t"><b>${h(s.station)}</b><span class="big">+${fr(num(s.neige_24h_cm))} cm</span></div><div class="bar"><i style="width:${num(s.neige_24h_cm)/M*100}%"></i></div><p class="m">Relevé : ${h(s.releve)}${src(s.source)}</p></div>`).join('');
- if(!F.length){const D=L.filter(s=>jour(s.derniere_chute)>=0).sort((x,y)=>jour(y.derniere_chute)-jour(x.derniere_chute)).slice(0,3);
- o=`<div class="r"><b>Aucune neige fraîche signalée sur 24 h</b>${D.length?`<p>Chutes les plus récentes : ${D.map(s=>h(s.station)+' ('+h(s.derniere_chute)+')').join(', ')}</p>`:''}</div>`}
- const g=(t,A)=>A.length?`<div class="r"><p class="m">${t} : ${A.map(s=>h(s.station)).join(', ')}</p></div>`:'';
- return o+g('Pas de nouvelle neige',Z)+g('Information non publiée',N)}
-function liste(){const a=$('acces').value,t=$('tri').value;if(t==='fraiche'){$('liste').innerHTML=fraiche(S.filter(s=>!a||s.acces===a));return}
- const L=S.filter(s=>!a||s.acces===a).map(s=>({...s,ouv:num(s.pistes_total)?num(s.pistes_ouvertes)/num(s.pistes_total):''}));
- L.sort((x,y)=>(num(y[t])??-1)-(num(x[t])??-1)||(num(y.haut_cm)??-1)-(num(x.haut_cm)??-1));
- const M=Math.max(1,...S.map(s=>num(s.haut_cm)||0));
- $('liste').innerHTML=L.map(s=>{const H=num(s.haut_cm),b=num(s.bas_cm),n=num(s.neige_24h_cm),d=[];
- if(b!==null)d.push('Bas '+fr(b)+' cm');if(n>0)d.push('<b>Neige fraîche 24 h : +'+fr(n)+' cm</b>');d.push('Dernière chute : '+h(s.derniere_chute||'n.d.'));
- const o=[];if(num(s.pistes_total))o.push(fr(s.pistes_ouvertes||'?')+'/'+fr(s.pistes_total)+' '+h(s.unite));if(ok(s.remontees))o.push('remontées '+h(s.remontees));
- return `<div class="r"><div class="t"><b>${h(s.station)}</b><span class="big">${H===null?'n.d.':fr(H)+' cm'}</span></div><div class="bar"><i style="width:${(H||0)/M*100}%"></i></div><p>${d.join(' · ')}</p><p>${o.length?'Ouvert : '+o.join(' · '):'Ouvertures : n.d.'}</p>${s.condition!=='Illimité'?`<p><b>${h(s.condition)}</b></p>`:''}${s.note?`<p>${h(s.note)}</p>`:''}<p class="m">Relevé : ${h(s.releve)}${src(s.source)}</p></div>`}).join('')}
+let S=[],T=[],R=[],M=[],H=1,maj='',vu='';const MOT=['','Faible','Limité','Marqué','Fort','Très fort'];
+const part=s=>num(s.pistes_total)&&num(s.pistes_ouvertes)!==null?num(s.pistes_ouvertes)/num(s.pistes_total):null;
+const cm=v=>num(v)===null?'n.d.':fr(num(v))+'<small> cm</small>';
+const ring=s=>{const p=part(s);return `<svg class="ring" viewBox="0 0 48 48" role="img" aria-label="${p===null?'Part ouverte inconnue':Math.round(p*100)+' % ouvert'}"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--soft)" stroke-width="5"/>${p?`<circle cx="24" cy="24" r="20" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${p*100} 100" transform="rotate(-90 24 24)"/>`:''}<text x="24" y="28.500">${p===null?'n.d.':Math.round(p*100)+'%'}</text></svg>`};
+const ouvert=s=>num(s.pistes_ouvertes)===null?'':fr(s.pistes_ouvertes)+(num(s.pistes_total)?'/'+fr(s.pistes_total):'')+' '+h(s.unite);
+const maxi=s=>num(s.neige_24h_cm);
+function rang(s,frais,raison){const f=maxi(s),L=[];
+ if(raison)L.push(h(raison));
+ if(ouvert(s))L.push('Ouvert : '+ouvert(s)+(ok(s.remontees)?', remontées '+h(s.remontees):''));
+ if(num(s.bas_cm)!==null)L.push('En bas : '+fr(s.bas_cm)+' cm');
+ if(s.condition!=='Illimité')L.push('<b>'+h(s.condition)+'</b>');
+ if(s.note)L.push(h(s.note));
+ L.push(`<span class="mut">Relevé : ${h(s.releve)} · ${h(s.source)}</span>`);
+ const sous=f>0&&!frais?`<b class="new">+${fr(f)} cm en 24 h</b>`:'Dernière chute : '+h(s.derniere_chute||'n.d.');
+ return `<details><summary>${ring(s)}<div><span class="nom">${h(s.station)}</span><span class="mut">${sous}</span>${frais?'':`<div class="jauge"><i style="width:${(num(s.haut_cm)||0)/H*100}%"></i></div>`}</div><span class="cm num${frais&&f>0?' new':''}">${frais?(f>0?'+':'')+cm(s.neige_24h_cm):cm(s.haut_cm)}</span></summary><div class="det">${L.map(x=>`<p>${x}</p>`).join('')}</div></details>`}
+const de=n=>S.find(s=>s.station===n)||{station:n};
+
+/* résumé */
+function resume(){
+const pre=/^Pour demain\s*:\s*/i,cap=t=>t.charAt(0).toUpperCase()+t.slice(1),net=t=>cap(t.replace(pre,'')),A=T[0]||{raison:'',station:''},a=de(A.station);
+$('quand').textContent=pre.test(A.raison)?'Demain, commence par':'Aujourd’hui, commence par';$('n1').textContent=A.station;
+const f=maxi(a);
+$('c1').innerHTML=`<div class="geant num">${cm(a.haut_cm)}</div><dl class="num">${f===null?'':`<div><dt>en 24 h</dt><dd class="${f>0?'new':''}">${f>0?'+':''}${fr(f)} cm</dd></div>`}${num(a.pistes_ouvertes)===null?'':`<div><dt>${h(a.unite)}</dt><dd>${fr(a.pistes_ouvertes)}${num(a.pistes_total)?'/'+fr(a.pistes_total):''}</dd></div>`}${ok(a.remontees)?`<div><dt>remontées</dt><dd>${h(a.remontees)}</dd></div>`:''}</dl>`;
+$('r1').innerHTML=h(net(A.raison))+` <span class="mut">Relevé : ${h(A.releve)}.</span>`;
+$('top').innerHTML=T.slice(1).map(x=>rang(de(x.station),0,net(x.raison))).join('');
+
+}
+/* météo : l'icône vient du texte du bulletin */
+const nuage='M12 30h17a7 7 0 0 0 1-14 10 10 0 0 0-19-1 7.500 7.500 0 0 0 1 15z',sol=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f5a623"/>`;
+const rayons=[0,45,90,135,180,225,270,315].map(d=>`<path d="M20 4v4" stroke="#f5a623" stroke-width="2.500" stroke-linecap="round" transform="rotate(${d} 20 20)"/>`).join('');
+const nu=y=>`<path d="${nuage}" fill="#8fa6c2" transform="translate(0 ${y})"/>`;
+const IC={Soleil:sol(20,20,8)+rayons,Sec:sol(27,13,7)+nu(3),Nuages:nu(-1),Neige:nu(-6)+[12,20,28].map(x=>`<circle cx="${x}" cy="${x===20?35:31}" r="2.300" fill="var(--acc)"/>`).join(''),Pluie:nu(-6)+[13,20,27].map(x=>`<path d="M${x} 29l-2 6" stroke="var(--acc)" stroke-width="2.500" stroke-linecap="round"/>`).join('')};
+function temps(t){t=t.toLowerCase().replace(/(sans|pas de|aucune?) (précipitations?|neige|pluie)/g,'~');
+ return !ok(t)?'n.d.':/neig|flocon/.test(t)?'Neige':/pluie|pluvieu/.test(t)?'Pluie':/voilé|couvert|nuage|gris/.test(t)?'Nuages':/beau|soleil|ensoleill/.test(t)?'Soleil':/~/.test(t)?'Sec':'n.d.'}
+function meteo(){$('jours').innerHTML=M.map((m,i)=>{const k=temps(m.neige),[j,d]=m.jour.split(' ');return `<button type="button" data-i="${i}"><b>${h(j)}</b><span class="mut">${h(d)}</span><svg viewBox="0 0 40 40" aria-hidden="true">${IC[k]||''}</svg>${k}</button>`}).join('');if(M.length)jourMeteo(/^Pour demain/i.test(T[0]?.raison||'')&&M[1]?1:0)}
+function jourMeteo(i){document.querySelectorAll('#jours button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const m=M[i];
+ $('mdet').innerHTML=`<p><b>${h(m.neige)}</b></p><div><span>Vent</span><p>${h(m.vent)}</p></div><div><span>Pluie-neige</span><p>${h(m.limite)}</p></div><p class="mut">${h(m.source)}</p>`}
+$('jours').onclick=e=>{const b=e.target.closest('button');if(b)jourMeteo(+b.dataset.i)};
+
+/* avalanche */
+const nv=x=>/^[1-5]$/.test(x.niveau)?+x.niveau:0,badge=n=>`<span class="niv num n${n}">${n||'n.d.'}<small>${n?' / 5':''}</small></span>`;
+function risque(){const mb=R.find(x=>x.massif==='Mont-Blanc')||R[0];if(!mb)return;
+$('versav').innerHTML=`<div><b>Avalanche, massif du ${h(mb.massif)}</b><br><span class="mut">Bulletin valable le ${h(mb.valable)}. Voir tous les massifs</span></div>${badge(nv(mb))}`;
+$('risque').innerHTML=R.map(x=>{const n=nv(x);return `<div class="lig"><header><div><span class="nom">${h(x.massif)}</span><span class="mut">${h(x.domaines)}</span></div>${badge(n)}</header><div class="ech" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=n?` class="n${i}"`:''}></i>`).join('')}</div><p>${n?`<b>${MOT[n]}.</b> `:''}${ok(x.probleme)?h(x.probleme):''}</p><p class="mut">Valable : ${h(x.valable)} · ${h(x.source)}</p></div>`}).join('')}
+
+/* stations */
+const E={acces:'',tri:'haut'};
+function liste(){for(const g of ['acces','tri'])document.querySelectorAll('#'+g+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===E[g]));
+ const k={haut:s=>num(s.haut_cm),frais:maxi}[E.tri],L=S.filter(s=>!E.acces||s.acces===E.acces).sort((x,y)=>(k(y)??-1)-(k(x)??-1)||(num(y.haut_cm)??-1)-(num(x.haut_cm)??-1));
+ $('leg').textContent=E.tri==='frais'?'À droite : neige tombée en 24 h. L’anneau montre la part de pistes ouvertes.':'À droite : neige en haut du domaine. L’anneau montre la part de pistes ouvertes.';
+ if(E.tri!=='frais'){$('liste').innerHTML=L.map(s=>rang(s)).join('');return}
+ const G=[['',L.filter(s=>k(s)>0)],['Pas de nouvelle neige',L.filter(s=>k(s)===0)],['Information non publiée ou contradictoire',L.filter(s=>k(s)===null)]];
+ $('liste').innerHTML=(G[0][1].length?'':'<p class="grp">Aucune neige fraîche signalée sur 24 h</p>')+G.map(([t,l])=>l.length?(t?`<p class="grp">${t}</p>`:'')+l.map(s=>rang(s,1)).join(''):'').join('')}
+for(const g of ['acces','tri'])$(g).onclick=e=>{const b=e.target.closest('button');if(b){E[g]=b.dataset.v;liste()}};
+
+/* date, ciel, forêt, onglets */
+function date(){if(!maj)return;const d=new Date(maj),v=Date.now()-d>864e5;$('maj').className=v?'vieux':'';
+ $('maj').textContent='Mis à jour le '+d.toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+(v?' : relevés de plus de 24 h':'')+(navigator.onLine?'':' (hors ligne)')}
+/* hauteur du soleil à Chamonix (45,92° N, 6,87° E) : le ciel suit les vraies heures de lever et de coucher */
+function moment(t){const r=Math.PI/180,j=(t-Date.UTC(t.getUTCFullYear(),0,1))/864e5,b=2*Math.PI*(j-80)/365,
+ eq=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),de=-23.44*Math.cos(2*Math.PI*(j+11)/365)*r,
+ sol=t.getUTCHours()+t.getUTCMinutes()/60+6.87/15+eq/60,ah=(sol-12)*15*r,
+ alt=Math.asin(Math.sin(45.92*r)*Math.sin(de)+Math.cos(45.92*r)*Math.cos(de)*Math.cos(ah))/r;
+ return alt>6?'jour':alt<-7?'nuit':ah<0?'aube':'soir'}
+function ciel(){document.body.dataset.h=moment(new Date())}
+ciel();setInterval(ciel,6e4);
+let p='M-6 330V262';for(let i=0,x=-6;x<396;i++){const w=9+(i*7%5),t=20+(i*11%17),y=266+9*Math.sin(x/46);p+=`L${x} ${y}L${x+w/2} ${y-t}L${x+w} ${y}`;x+=w-1}$('foret').setAttribute('d',p+'L400 330z');
+function onglet(t){document.querySelectorAll('nav button').forEach(x=>{const y=x.dataset.t===t;x.setAttribute('aria-selected',y);$(x.dataset.t).hidden=!y});scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>onglet(b.dataset.t));$('versav').onclick=()=>onglet('avalanche');
+
+/* relevés */
 async function charge(){try{
  const g=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw 0;return r.text()};
- const [s,t,r,m,j]=await Promise.all(['stations.csv','top.csv','risque.csv','meteo.csv','maj.json'].map(g));S=csv(s);liste();
- $('top').innerHTML=csv(t).map(x=>`<div class="r top"><span>${h(x.rang)}</span><div><b>${h(x.station)}</b><p>${h(x.raison)}</p><p class="m">Relevé : ${h(x.releve)}</p></div></div>`).join('');
- $('meteo').innerHTML=csv(m).map(x=>`<div class="r"><b>${h(x.jour)}</b>${ok(x.neige)||ok(x.vent)?`<p>${h(x.neige)}</p><p>Vent : ${h(x.vent)}</p>${ok(x.limite)?`<p>Limite pluie-neige : ${h(x.limite)}</p>`:''}`:'<p>Prévision non disponible</p>'}${x.source?`<p class="m">${h(x.source)}</p>`:''}</div>`).join('');
- $('risque').innerHTML=csv(r).map(x=>{const n=/^[1-5]$/.test(x.niveau)?x.niveau:'';return `<div class="r"><div class="t"><b>${h(x.massif)}</b><span class="n n${n}">${n?n+' / 5':'n.d.'}</span></div><p>${h(x.domaines)}</p>${ok(x.probleme)?`<p>${h(x.probleme)}</p>`:''}<p class="m">Valable : ${h(x.valable)}${src(x.source)}</p></div>`}).join('');
- const d=new Date(JSON.parse(j).at),v=Date.now()-d>864e5;$('maj').className=v?'vieux':'';
- $('maj').textContent='Mis à jour le '+d.toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})+(v?' : relevés de plus de 24 h':'')+(navigator.onLine?'':' (hors ligne)');
-}catch(e){if(!S.length)$('maj').textContent='Relevés indisponibles. Vérifie le réseau puis rouvre l’application.'}}
-$('acces').onchange=$('tri').onchange=liste;
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{const y=x===b;x.setAttribute('aria-selected',y);$(x.dataset.t).hidden=!y});scrollTo(0,0)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)charge()});addEventListener('online',charge);
+ const [s,t,r,m,j]=await Promise.all(['stations.csv','top.csv','risque.csv','meteo.csv','maj.json'].map(g));
+ maj=JSON.parse(j).at;date();const tout=s+t+r+m;if(tout===vu)return;
+ S=csv(s);T=csv(t);R=csv(r);M=csv(m);H=Math.max(1,...S.map(s=>num(s.haut_cm)||0));resume();meteo();risque();liste();vu=tout;
+}catch(e){if(!vu)$('maj').textContent='Relevés indisponibles. Vérifie le réseau puis rouvre l’application.';else date()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){ciel();charge()}});addEventListener('online',charge);
+
+/* notification */
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator)){$('nact').hidden=true;$('ninfo').textContent='Pour activer la notification, ouvre l’application depuis son icône sur l’écran d’accueil.'}
 $('nact').onclick=async()=>{const B=$('nact'),I=$('ninfo');B.disabled=true;try{
@@ -95,5 +227,7 @@ $('nact').onclick=async()=>{const B=$('nact'),I=$('ninfo');B.disabled=true;try{
  $('ntxt').value=btoa(JSON.stringify({abo,pub:b64(pub),priv}));$('ncode').hidden=false;I.textContent='Notifications autorisées sur ce téléphone. Il reste deux étapes :';B.hidden=true;
 }catch(e){I.textContent='L’activation a échoué ('+(e.message||e.name)+'). Réessaie avec du réseau.'}finally{B.disabled=false}};
 $('ncop').onclick=async()=>{try{await navigator.clipboard.writeText($('ntxt').value);$('ncop').textContent='Code copié'}catch(_){$('ntxt').focus();$('ntxt').select()}};
+navigator.serviceWorker?.ready.then(g=>g.pushManager?.getSubscription()).then(a=>{if(a&&$('ncode').hidden){$('ninfo').textContent='Autorisée sur ce téléphone. Si rien n’arrive le soir, refais l’activation.';$('nact').textContent='Refaire'}}).catch(()=>{});
 charge();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+}
 </script></body></html>
