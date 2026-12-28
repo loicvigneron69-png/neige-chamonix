@@ -1,13 +1,13 @@
 station,acces,condition,bas_cm,haut_cm,neige_24h_cm,derniere_chute,pistes_ouvertes,pistes_total,unite,remontees,releve,note,source
-Grands Montets,Illimité,Illimité,,270,0,23/12,20,21,pistes,8/8,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
-La Flégère,Illimité,Illimité,,185,0,21/12,22,24,pistes,7/7,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
-Brévent,Illimité,Illimité,,150,0,21/12,19,21,pistes,12/12,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
-Balme,Illimité,Illimité,,100,0,22/12,24,27,pistes,8/9,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée,montblancnaturalresort.com
-Aiguille du Midi,Illimité,Illimité,,320,0,24/12,,,pistes,3/3,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée. Nombre de pistes non publié,montblancnaturalresort.com
-Les Houches,Illimité,Illimité,,55,0,21/12,27,44,pistes,12/14,27/12,Domaine fermé au relevé du soir. Remontées : relevé de la mi-journée. Neige dure,montblancnaturalresort.com
-Megève,Illimité,Illimité,,,0,22/12,66,91,pistes,23/29,27/12,"Rochebrune et Mont d'Arbois. Pistes et remontées : relevé de la mi-journée, avant fermeture. Hauteur contradictoire : 3 ou 300 cm selon la source",montblancnaturalresort.com
-Saint-Gervais,Illimité,Illimité,0,75,,21/12,32,54,pistes,25/31,27/12,"Hauteur en haut : 70 ou 75 cm selon la source. Total des pistes et remontées : skiinfo.fr, 26/12",skipass.com / lumiplan.pro / skiinfo.fr
-Combloux,Illimité,Illimité,30,126,,21/12,37,61,pistes,16/22,26/12,"Autre source (skiinfo.fr, non daté) : 15 à 110 cm",skipass.com / skiinfo.fr
+Grands Montets,Illimité,Illimité,,270,0,23/12,20,21,pistes,n.d.,28/12,"Relevé du matin, avant l'ouverture. Remontées du 27/12 à la mi-journée : 8/8",montblancnaturalresort.com
+La Flégère,Illimité,Illimité,,185,0,21/12,22,24,pistes,n.d.,28/12,"Relevé du matin, avant l'ouverture. Remontées du 27/12 à la mi-journée : 7/7",montblancnaturalresort.com
+Brévent,Illimité,Illimité,,150,0,21/12,19,21,pistes,n.d.,28/12,"Relevé du matin, avant l'ouverture. Remontées du 27/12 à la mi-journée : 12/12",montblancnaturalresort.com
+Balme,Illimité,Illimité,,100,0,22/12,24,27,pistes,n.d.,28/12,"Relevé du matin, avant l'ouverture. Remontées du 27/12 à la mi-journée : 8/9",montblancnaturalresort.com
+Aiguille du Midi,Illimité,Illimité,,320,0,24/12,,,pistes,n.d.,28/12,"Relevé du matin, avant l'ouverture. Remontées du 27/12 à la mi-journée : 3/3. Nombre de pistes non publié",montblancnaturalresort.com
+Les Houches,Illimité,Illimité,,55,0,21/12,27,44,pistes,n.d.,28/12,"Relevé du matin, avant l'ouverture. Remontées du 27/12 à la mi-journée : 12/14. Neige dure",montblancnaturalresort.com
+Megève,Illimité,Illimité,,,0,22/12,66,91,pistes,23/29,27/12,"Rochebrune et Mont d'Arbois. Pistes et remontées : mi-journée du 27/12. Hauteur contradictoire : 3 cm, 300 cm ou 30 à 115 cm selon la source",montblancnaturalresort.com / skiinfo.fr / skipass.com
+Saint-Gervais,Illimité,Illimité,0,75,,27/12,32,54,pistes,25/31,27/12,"Dernière chute : 1 cm le 27/12 (skiinfo.fr, période non précisée). Hauteur en haut : 70 ou 75 cm selon la source. Total des pistes et remontées : skiinfo.fr, 26/12",skipass.com / lumiplan.pro / skiinfo.fr
+Combloux,Illimité,Illimité,30,126,,21/12,38,61,pistes,16/22,27/12,"Autre source (skiinfo.fr, 25/12) : 15 à 110 cm, 37 pistes. Total des pistes : skiinfo.fr",skipass.com / skiinfo.fr
 La Giettaz,Illimité,Illimité,30,126,0,22/12,38,61,pistes,16/22,27/12,,skiinfo.fr / skipass.com
 Les Contamines,Illimité,Illimité,,102,,21/12,39,49,pistes,21/25,27/12,Hauteur en bas contradictoire : 0 ou 35 cm selon la source,hauteurdeneige.com / skipass.com
 Courmayeur,Illimité,"Illimité, sous conditions",40,100,4,27/12,22,33,pistes,19/20,27/12,"Autre source (dovesciare.it, 27/12) : 60 à 120 cm, 80 km sur 100, 18/18 remontées",onthesnow.co.uk / skiinfo.fr
