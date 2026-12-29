@@ -15,17 +15,17 @@ function message(){
 function soir(at,now=new Date()){
  const p=d=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));
  const a=p(new Date(at)),b=p(now);return a.year+a.month+a.day===b.year+b.month+b.day&&a.hour*60+ +a.minute>=18*60+30}
-// Un secret par téléphone, au nom commençant par NOTIF_. Il peut contenir le message reçu en entier.
+// Un secret par téléphone : NOTIF_NEIGE, puis NOTIF_PROCHE_1 à NOTIF_PROCHE_8. Il peut contenir le message reçu en entier.
 function decode(texte){
  for(const t of [texte,texte.replace(/\s/g,'')])for(const m of t.match(/[A-Za-z0-9+/=]{100,}/g)||[])
   try{const c=JSON.parse(Buffer.from(m,'base64').toString());if(c.abo?.endpoint&&c.pub&&c.priv)return c}catch{}
  return null}
-const telephones=secrets=>Object.entries(secrets).filter(([n])=>n.startsWith('NOTIF_')).sort(([a],[b])=>a<b?-1:1).map(([,v])=>decode(v));
+const telephones=secrets=>Object.entries(secrets).filter(([n,v])=>/^NOTIF_(NEIGE|PROCHE_\d)$/.test(n)&&v).sort(([a],[b])=>a<b?-1:1).map(([,v])=>decode(v));
 module.exports={message,soir,decode,telephones};
 // Le journal est public : ni nom de secret, ni adresse d'abonnement.
 if(require.main===module)(async()=>{
  if(!process.env.TEST&&!soir(JSON.parse(lis('maj.json')).at))return console.log('Pas la mise à jour du soir : aucune notification.');
- const T=telephones(JSON.parse(process.env.SECRETS||'{}'));
+ const T=telephones(process.env);
  if(!T.length)return console.log('Aucun secret NOTIF_… : aucune notification.');
  const [proprio,depot]=process.env.GITHUB_REPOSITORY.split('/'),site=`https://${proprio.toLowerCase()}.github.io/${depot}/`;
  // Attend que l'application en ligne affiche ces relevés (6 minutes au plus).

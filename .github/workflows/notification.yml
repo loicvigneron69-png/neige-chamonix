@@ -16,5 +16,13 @@ jobs:
       - run: node .github/notification/envoi.js
         env:
           NODE_PATH: ${{ runner.temp }}/n/node_modules
-          SECRETS: ${{ toJSON(secrets) }}
+          NOTIF_NEIGE: ${{ secrets.NOTIF_NEIGE }}
+          NOTIF_PROCHE_1: ${{ secrets.NOTIF_PROCHE_1 }}
+          NOTIF_PROCHE_2: ${{ secrets.NOTIF_PROCHE_2 }}
+          NOTIF_PROCHE_3: ${{ secrets.NOTIF_PROCHE_3 }}
+          NOTIF_PROCHE_4: ${{ secrets.NOTIF_PROCHE_4 }}
+          NOTIF_PROCHE_5: ${{ secrets.NOTIF_PROCHE_5 }}
+          NOTIF_PROCHE_6: ${{ secrets.NOTIF_PROCHE_6 }}
+          NOTIF_PROCHE_7: ${{ secrets.NOTIF_PROCHE_7 }}
+          NOTIF_PROCHE_8: ${{ secrets.NOTIF_PROCHE_8 }}
           TEST: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
