@@ -16,5 +16,5 @@ jobs:
       - run: node .github/notification/envoi.js
         env:
           NODE_PATH: ${{ runner.temp }}/n/node_modules
-          NOTIF_NEIGE: ${{ secrets.NOTIF_NEIGE }}
+          SECRETS: ${{ toJSON(secrets) }}
           TEST: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

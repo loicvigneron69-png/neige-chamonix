@@ -15,15 +15,28 @@ function message(){
 function soir(at,now=new Date()){
  const p=d=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));
  const a=p(new Date(at)),b=p(now);return a.year+a.month+a.day===b.year+b.month+b.day&&a.hour*60+ +a.minute>=18*60+30}
-module.exports={message,soir};
+// Un secret par téléphone, au nom commençant par NOTIF_. Il peut contenir le message reçu en entier.
+function decode(texte){
+ for(const t of [texte,texte.replace(/\s/g,'')])for(const m of t.match(/[A-Za-z0-9+/=]{100,}/g)||[])
+  try{const c=JSON.parse(Buffer.from(m,'base64').toString());if(c.abo?.endpoint&&c.pub&&c.priv)return c}catch{}
+ return null}
+const telephones=secrets=>Object.entries(secrets).filter(([n])=>n.startsWith('NOTIF_')).sort(([a],[b])=>a<b?-1:1).map(([,v])=>decode(v));
+module.exports={message,soir,decode,telephones};
+// Le journal est public : ni nom de secret, ni adresse d'abonnement.
 if(require.main===module)(async()=>{
  if(!process.env.TEST&&!soir(JSON.parse(lis('maj.json')).at))return console.log('Pas la mise à jour du soir : aucune notification.');
- if(!process.env.NOTIF_NEIGE)return console.log('Secret NOTIF_NEIGE absent : aucune notification.');
- let c;try{c=JSON.parse(Buffer.from(process.env.NOTIF_NEIGE.trim(),'base64').toString())}catch{throw Error('Le secret NOTIF_NEIGE est illisible : recopie le code en entier.')}
+ const T=telephones(JSON.parse(process.env.SECRETS||'{}'));
+ if(!T.length)return console.log('Aucun secret NOTIF_… : aucune notification.');
+ const [proprio,depot]=process.env.GITHUB_REPOSITORY.split('/'),site=`https://${proprio.toLowerCase()}.github.io/${depot}/`;
  // Attend que l'application en ligne affiche ces relevés (6 minutes au plus).
- const at=JSON.parse(lis('maj.json')).at,url='https://loicvigneron69-png.github.io/neige-chamonix/data/maj.json?';let pret=false;
- for(let i=0;i<36&&!pret;i++){try{const x=await fetch(url+Date.now());pret=x.ok&&new Date((await x.json()).at)>=new Date(at)}catch{}if(!pret)await new Promise(f=>setTimeout(f,10000))}
+ const at=JSON.parse(lis('maj.json')).at;let pret=false;
+ for(let i=0;i<36&&!pret;i++){try{const x=await fetch(site+'data/maj.json?'+Date.now());pret=x.ok&&new Date((await x.json()).at)>=new Date(at)}catch{}if(!pret)await new Promise(f=>setTimeout(f,10000))}
  console.log(pret?'Application à jour en ligne.':'Application pas encore à jour en ligne : envoi quand même.');
- const r=await require('web-push').sendNotification(c.abo,JSON.stringify(message()),{TTL:14400,urgency:'high',vapidDetails:{subject:'https://loicvigneron69-png.github.io/neige-chamonix/',publicKey:c.pub,privateKey:c.priv}});
- console.log('Notification envoyée, code',r.statusCode);
-})().catch(e=>{console.error('Échec :',e.statusCode||'',e.statusCode?String(e.body||'').slice(0,200):e.message);process.exit(1)});
+ let echec=false;
+ for(const [i,c] of T.entries()){const qui=`Téléphone ${i+1}/${T.length} :`;
+  if(!c){echec=true;console.error(qui,'code illisible, à recopier en entier.');continue}
+  try{const r=await require('web-push').sendNotification(c.abo,JSON.stringify(message()),{TTL:14400,urgency:'high',vapidDetails:{subject:site,publicKey:c.pub,privateKey:c.priv}});
+   console.log(qui,'notification envoyée, code',r.statusCode)}
+  catch(e){if(e.statusCode===404||e.statusCode===410)console.log(qui,'désabonné, son secret peut être supprimé.');else{echec=true;console.error(qui,'échec',e.statusCode||e.name)}}}
+ if(echec)process.exit(1);
+})().catch(e=>{console.error('Échec :',e.message);process.exit(1)});

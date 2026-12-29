@@ -114,8 +114,9 @@ nav [aria-selected=true]{color:var(--acc)}nav [aria-selected=true] svg{fill:colo
   <h2>Deux autres bons choix</h2><div id="top"></div>
   <h2>Météo de la vallée</h2><div class="jours" id="jours"></div><div id="mdet" aria-live="polite"></div>
   <button class="lien" id="versav"></button>
-  <div class="notif"><p><b>Notification de 19 h</b><br><span class="mut" id="ninfo">Les 3 spots de demain, la neige fraîche et le risque d’avalanche.</span></p><button type="button" id="nact">Activer</button></div>
-  <div class="code" id="ncode" hidden><p><b>1.</b> Copie ce code. Il est personnel : ne le partage pas.</p><textarea id="ntxt" readonly rows="3" aria-label="Code de notification"></textarea><button class="b" type="button" id="ncop">Copier le code</button><p><b>2.</b> <a href="https://github.com/loicvigneron69-png/neige-chamonix/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvre la page des secrets GitHub</a>. Dans « Name », écris <b>NOTIF_NEIGE</b>. Dans « Secret », colle le code, puis touche « Add secret ».</p></div>
+  <div class="notif" id="notif" hidden><p><b>Notification de 19 h</b><br><span class="mut" id="ninfo">Les 3 spots de demain, la neige fraîche et le risque d’avalanche.</span></p><button type="button" id="nact">Activer</button></div>
+  <div class="code" id="ncode" hidden><p>Il reste une étape : envoie ton code à la personne qui t’a donné l’application. Il est personnel, ne le donne à personne d’autre.</p><button class="b" type="button" id="nenv">Envoyer mon code</button><textarea id="ntxt" readonly rows="3" aria-label="Code de notification" hidden></textarea></div>
+  <p class="mut" id="nfin" role="status" hidden>C’est fait. Tu recevras la notification vers 19 h dès que ton code aura été enregistré.</p>
  </div>
 </section>
 <section class="vue" id="stations" role="tabpanel" aria-label="Stations" hidden><div class="w"><h2>Stations</h2>
@@ -218,16 +219,27 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){ciel();ch
 
 /* notification */
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator)){$('nact').hidden=true;$('ninfo').textContent='Pour activer la notification, ouvre l’application depuis son icône sur l’écran d’accueil.'}
+// Le code reste sur le téléphone jusqu'à son envoi ; ensuite, le bouton disparaît.
+const CODE='neige-code',garde={get(){try{return localStorage.getItem(CODE)}catch(_){return null}},set(v){try{v?localStorage.setItem(CODE,v):localStorage.removeItem(CODE)}catch(_){}}};
+const etape=code=>{$('ntxt').value='Mon code pour la notification Neige :\n'+code;$('notif').hidden=true;$('ncode').hidden=false};
+const fini=()=>{garde.set(null);$('ncode').hidden=true;$('nfin').hidden=false};
+(async()=>{
+ if(!('PushManager' in window&&'Notification' in window&&'serviceWorker' in navigator)){$('nact').hidden=true;$('ninfo').textContent='Pour activer la notification, ouvre l’application depuis son icône sur l’écran d’accueil.';$('notif').hidden=false;return}
+ let a=null;try{a=await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription()}catch(_){}
+ if(!a)$('notif').hidden=false;else if(garde.get())etape(garde.get());
+})();
 $('nact').onclick=async()=>{const B=$('nact'),I=$('ninfo');B.disabled=true;try{
- if(await Notification.requestPermission()!=='granted'){I.textContent='Notifications refusées. Autorise-les dans Réglages > Notifications > Neige, puis réessaie.';return}
+ if(await Notification.requestPermission()!=='granted'){I.textContent='Notifications refusées. Autorise-les dans les réglages du téléphone, puis réessaie.';return}
  const g=await navigator.serviceWorker.ready,old=await g.pushManager.getSubscription();if(old)await old.unsubscribe();
  const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),pub=new Uint8Array(await crypto.subtle.exportKey('raw',k.publicKey)),priv=(await crypto.subtle.exportKey('jwk',k.privateKey)).d;
- const abo=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub});
- $('ntxt').value=btoa(JSON.stringify({abo,pub:b64(pub),priv}));$('ncode').hidden=false;I.textContent='Notifications autorisées sur ce téléphone. Il reste deux étapes :';B.hidden=true;
+ const abo=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub}),code=btoa(JSON.stringify({abo,pub:b64(pub),priv}));
+ garde.set(code);etape(code);
 }catch(e){I.textContent='L’activation a échoué ('+(e.message||e.name)+'). Réessaie avec du réseau.'}finally{B.disabled=false}};
-$('ncop').onclick=async()=>{try{await navigator.clipboard.writeText($('ntxt').value);$('ncop').textContent='Code copié'}catch(_){$('ntxt').focus();$('ntxt').select()}};
-navigator.serviceWorker?.ready.then(g=>g.pushManager?.getSubscription()).then(a=>{if(a&&$('ncode').hidden){$('ninfo').textContent='Autorisée sur ce téléphone. Si rien n’arrive le soir, refais l’activation.';$('nact').textContent='Refaire'}}).catch(()=>{});
+$('nenv').onclick=async()=>{const B=$('nenv'),t=$('ntxt').value;
+ if(B.dataset.copie){fini();return}
+ if(navigator.share)try{await navigator.share({text:t});fini();return}catch(e){if(e.name==='AbortError')return}
+ $('ntxt').hidden=false;try{await navigator.clipboard.writeText(t)}catch(_){$('ntxt').focus();$('ntxt').select()}
+ B.dataset.copie=1;B.textContent='J’ai copié et envoyé mon code'};
 charge();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 }
 </script></body></html>
